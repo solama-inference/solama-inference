@@ -1,21 +1,20 @@
-<img src="./lime-llama.svg" width="76" alt="SOLAMA AI">
+![SOLAMA AI — Solana model archives](banner.png)
 
-# SOLAMA AI
+We publish model weights in Solana transactions and build tools for reconstructing the original files, checking signatures and recovering missing data.
 
-We publish model weights in Solana transaction data and build tools to recover the original files. Our work covers archive formats, packet recovery and experimental inference in the Solana Virtual Machine.
+[Website](https://solama.tech) · [Research updates](https://x.com/Solama_ai)
 
-[Website](https://solama.tech) · [X](https://x.com/Solama_ai)
+## Start with the evidence
 
-## Verify the work
-
-| Repository | What you can reproduce |
+| Project | Reproduce the result |
 | --- | --- |
-| [archive-verifier](https://github.com/solama-inference/archive-verifier) | Check 105 signed transactions offline or reconstruct the V1 weights from 6,630 signed transactions. |
-| [recovery-proof](https://github.com/solama-inference/recovery-proof) | Remove each of 64 V3 data packets in turn, reconstruct it with XOR parity and check the recovery theorem in Lean. |
+| [**Archive Verifier**](https://github.com/solama-inference/archive-verifier) | Verify 105 signed transactions offline, or reconstruct the V1 weights from all 6,630 transactions. |
+| [**Recovery Proof**](https://github.com/solama-inference/recovery-proof) | Recover each of 64 missing packets in separate trials and check the XOR theorem in Lean. |
 
-Both projects include signed transaction samples and run offline with Node.js 24. Neither requires a wallet.
+Both projects include signed samples. Run the offline checks with Node.js 24 and no wallet.
 
-## Research
+## Inference research
 
-**SOLAMA CORE** explores how to execute a transformer across multiple Solana transactions. The current V1 experiment runs in a local SVM. The public archive records model data. It makes no claim that validators have executed the inference workload on mainnet.
+**SOLAMA CORE** investigates how to run a transformer across a sequence of Solana transactions. Our local V1 implementation reads weights from 38 separate accounts and computes all six transformer layers inside the Solana Virtual Machine.
 
+In a local Agave test, all 243 transactions in an eight-character generation run finalized. The job account matched the LiteSVM reference after every transaction. This result covers local execution only.
