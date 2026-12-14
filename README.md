@@ -4,14 +4,15 @@ We publish model weights in Solana transactions and build tools for reconstructi
 
 [Website](https://solama.tech) · [Research updates](https://x.com/Solama_ai)
 
-## Start with the evidence
+## Public verification tools
 
-| Project | Reproduce the result |
-| --- | --- |
-| [**Archive Verifier**](https://github.com/solama-inference/archive-verifier) | Verify 105 signed transactions offline, or reconstruct the V1 weights from all 6,630 transactions. |
-| [**Recovery Proof**](https://github.com/solama-inference/recovery-proof) | Recover each of 64 missing packets in separate trials and check the XOR theorem in Lean. |
+| Repository | Offline check | Latest runs |
+| --- | --- | --- |
+| [**Archive Verifier**](https://github.com/solama-inference/archive-verifier) | Verify 105 signed V1 transactions. Rebuild all 65 pieces with the optional mirror command. | [![verify](https://github.com/solama-inference/archive-verifier/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/solama-inference/archive-verifier/actions/workflows/verify.yml) [![mainnet](https://github.com/solama-inference/archive-verifier/actions/workflows/mainnet.yml/badge.svg?branch=main)](https://github.com/solama-inference/archive-verifier/actions/workflows/mainnet.yml) |
+| [**V2 Verifier**](https://github.com/solama-inference/v2-verifier) | Check the 84,872-entry V2 index and authenticate 15 signed transactions. | [![verify](https://github.com/solama-inference/v2-verifier/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/solama-inference/v2-verifier/actions/workflows/verify.yml) [![mainnet](https://github.com/solama-inference/v2-verifier/actions/workflows/mainnet.yml/badge.svg?branch=main)](https://github.com/solama-inference/v2-verifier/actions/workflows/mainnet.yml) |
+| [**Recovery Proof**](https://github.com/solama-inference/recovery-proof) | Test 64 single-packet erasures and check the XOR theorem in Lean. | [![verify](https://github.com/solama-inference/recovery-proof/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/solama-inference/recovery-proof/actions/workflows/verify.yml) [![mainnet](https://github.com/solama-inference/recovery-proof/actions/workflows/mainnet.yml/badge.svg?branch=main)](https://github.com/solama-inference/recovery-proof/actions/workflows/mainnet.yml) |
 
-Both projects include signed samples. Run the offline checks with Node.js 24 and no wallet.
+The original verifier code is MIT-licensed. Offline tests use Node.js 24. Each mainnet badge links to a two-transaction sample checked against public Solana RPC. Open a successful run to inspect the slots and signatures.
 
 ## Inference research
 
